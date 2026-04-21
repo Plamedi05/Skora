@@ -1,0 +1,87 @@
+flowchart LR
+    %% =========================
+    %% Couches principales
+    %% =========================
+    RH[Equipe RH\nNavigateur Web]
+
+    subgraph UI[Presentation Layer]
+      FE[Frontend Web\nReact + Vite + TypeScript]
+      AUTH[AuthContext + Protected Routes]
+      PAGES[Pages RH\nDashboard, Recrutement, Chatbot, Evaluation,\nApprobation, Onboarding, Documents]
+      FE --> AUTH --> PAGES
+    end
+
+    subgraph API[Application Layer - Backend]
+      ROUTES[REST API\nExpress + TypeScript + JWT]
+      WF[Workflow Engine\nTransitions d'etats candidats]
+      SVC[Services metier\nAI Service + Document Service]
+      ROUTES --> WF
+      ROUTES --> SVC
+    end
+
+    subgraph DOMAIN[Domain Modules]
+      R[Recrutement]
+      C[Chatbot RH]
+      E[Evaluations]
+      AP[Approbations RH]
+      O[Onboarding]
+      D[Documents]
+      N[Notifications]
+      T[Turnover & KPI]
+    end
+
+    subgraph EVT[Event-Driven & Async]
+      BUS[EventBus\nEvents metier]
+      Q[JobQueue\nTraitements asynchrones]
+    end
+
+    subgraph DATA[Data Layer]
+      DB[(SQLite\nusers, candidates, employees,\nevaluations, approvals, documents,\nonboardings, notifications)]
+      AUD[(Audit logs)]
+    end
+
+    %% =========================
+    %% Flux
+    %% =========================
+    RH --> FE
+    FE -->|HTTPS + JWT| ROUTES
+
+    ROUTES --> R
+    ROUTES --> C
+    ROUTES --> E
+    ROUTES --> AP
+    ROUTES --> O
+    ROUTES --> D
+    ROUTES --> N
+    ROUTES --> T
+
+    R --> BUS
+    C --> BUS
+    E --> BUS
+    AP --> BUS
+    O --> BUS
+
+    BUS --> Q
+    Q --> D
+    Q --> N
+    Q --> WF
+
+    ROUTES <--> DB
+    WF <--> DB
+    SVC <--> DB
+    ROUTES --> AUD
+
+    %% =========================
+    %% Styles
+    %% =========================
+    classDef ui fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#0f172a;
+    classDef api fill:#e2e8f0,stroke:#475569,stroke-width:1.5px,color:#0f172a;
+    classDef domain fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#052e16;
+    classDef evt fill:#fef9c3,stroke:#ca8a04,stroke-width:1.5px,color:#422006;
+    classDef data fill:#fee2e2,stroke:#dc2626,stroke-width:1.5px,color:#450a0a;
+
+    class FE,AUTH,PAGES ui;
+    class ROUTES,WF,SVC api;
+    class R,C,E,AP,O,D,N,T domain;
+    class BUS,Q evt;
+    class DB,AUD data;

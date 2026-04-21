@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920">
+  <defs>
+    <style>
+      .title { font: 700 34px Arial, sans-serif; fill: #1f2937; }
+      .boxTitle { font: 700 22px Arial, sans-serif; fill: #0f172a; }
+      .boxText { font: 400 18px Arial, sans-serif; fill: #334155; }
+      .small { font: 400 16px Arial, sans-serif; fill: #475569; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="920" fill="#f8fafc"/>
+  <text x="700" y="55" text-anchor="middle" class="title">Architecture SaaS SKORA</text>
+
+  <rect x="480" y="90" rx="14" ry="14" width="440" height="100" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text x="700" y="130" text-anchor="middle" class="boxTitle">Frontend RH</text>
+  <text x="700" y="158" text-anchor="middle" class="boxText">React + Vite + TypeScript</text>
+
+  <rect x="470" y="260" rx="14" ry="14" width="460" height="110" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="700" y="305" text-anchor="middle" class="boxTitle">API Backend</text>
+  <text x="700" y="333" text-anchor="middle" class="boxText">Node.js + Express + TypeScript</text>
+
+  <line x1="700" y1="190" x2="700" y2="258" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="718" y="228" class="small">REST / JWT</text>
+
+  <rect x="90" y="430" rx="14" ry="14" width="560" height="300" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="370" y="468" text-anchor="middle" class="boxTitle">Modules Metier SKORA</text>
+  <text x="130" y="510" class="boxText">• Recrutement</text>
+  <text x="130" y="545" class="boxText">• Chatbot RH</text>
+  <text x="130" y="580" class="boxText">• Evaluations</text>
+  <text x="130" y="615" class="boxText">• Approbations RH</text>
+  <text x="360" y="510" class="boxText">• Documents</text>
+  <text x="360" y="545" class="boxText">• Onboarding</text>
+  <text x="360" y="580" class="boxText">• Notifications</text>
+  <text x="360" y="615" class="boxText">• KPI / Turnover</text>
+
+  <rect x="760" y="430" rx="14" ry="14" width="550" height="190" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="1035" y="470" text-anchor="middle" class="boxTitle">Orchestration Event-Driven</text>
+  <rect x="820" y="500" rx="10" ry="10" width="180" height="80" fill="#fff" stroke="#a16207" stroke-width="2"/>
+  <text x="910" y="545" text-anchor="middle" class="boxText">EventBus</text>
+  <rect x="1060" y="500" rx="10" ry="10" width="180" height="80" fill="#fff" stroke="#a16207" stroke-width="2"/>
+  <text x="1150" y="545" text-anchor="middle" class="boxText">JobQueue</text>
+
+  <rect x="470" y="780" rx="14" ry="14" width="460" height="100" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+  <text x="700" y="820" text-anchor="middle" class="boxTitle">Base de donnees</text>
+  <text x="700" y="848" text-anchor="middle" class="boxText">SQLite (users, candidates, evaluations, documents, onboardings...)</text>
+
+  <line x1="610" y1="370" x2="410" y2="428" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="790" y1="370" x2="960" y2="428" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="650" y1="730" x2="680" y2="778" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="1035" y1="620" x2="760" y2="780" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <line x1="1000" y1="540" x2="1060" y2="540" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1018" y="525" class="small">events</text>
+
+  <text x="700" y="905" text-anchor="middle" class="small">Flux principal: Frontend RH -> API Backend -> Modules + Events -> Base de donnees</text>
+</svg>

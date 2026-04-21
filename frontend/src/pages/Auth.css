@@ -1,0 +1,148 @@
+.auth-container {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top left, var(--accent-color), var(--bg-color));
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.auth-card {
+  background: var(--topbar-bg);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--accent-color);
+  animation: slideUp 0.5s ease-out;
+}
+
+.register-card {
+  max-width: 480px;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.brand-title {
+  color: var(--text-color);
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  margin: 0;
+  font-weight: 800;
+}
+
+.auth-header p {
+  color: var(--secondary-color);
+  margin-top: 8px;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--secondary-color);
+  pointer-events: none;
+}
+
+.input-group input {
+  padding-left: 45px;
+  margin-bottom: 0;
+  background-color: var(--bg-color);
+  border: 1px solid var(--accent-color);
+}
+
+.name-row {
+  display: flex;
+  gap: 15px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.auth-footer {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.success-msg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Role Badges */
+.role-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.hr-badge {
+  background: rgba(124, 58, 237, 0.12);
+  color: var(--primary-color);
+}
+
+.candidate-badge {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+}
+
+.candidate-submit {
+  background: #10b981 !important;
+}
+
+.candidate-submit:hover {
+  background: #059669 !important;
+}
+
+.back-link {
+  margin-top: 8px;
+}
+
+.back-link a {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.back-link a:hover {
+  color: var(--text-color);
+}
